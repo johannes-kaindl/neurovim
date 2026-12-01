@@ -111,6 +111,7 @@ to:
 - [ ] **Step 5: Update content-test counts (run first to see them fail)**
 
 Run: `npm run build:content && npm test --workspace @neurovim/content`
+
 Expected: FAIL — counts now 165/14/53/54 vs the asserted 163/13/52/53.
 
 Then in `packages/content/test/content.test.ts`:
@@ -121,6 +122,7 @@ Then in `packages/content/test/content.test.ts`:
 - [ ] **Step 6: Verify green**
 
 Run: `npm test --workspace @neurovim/content && npm run typecheck`
+
 Expected: PASS + GREEN.
 
 - [ ] **Step 7: Commit**
@@ -145,5 +147,7 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ## Self-Review
 
 **Spec coverage:** KATA-14 (:g drill) → Task 1 ✓; chapters.ts + UNLOCK_MAP L6 → Task 1 Steps 3-4 ✓; counts 165/14/53/54 → Step 5 ✓; cheatsheet untouched (category exists) ✓; folding/jumps/marks out of scope (not touched) ✓.
+
 **Placeholder scan:** none — full file contents + exact count edits.
+
 **Type consistency:** `KataDefinition` fields match (difficulty 3 ∈ `1|2|3`); `category: 'ex-commands'` matches the cheatsheet id; counts arithmetic: +1 kata +1 solution = +2 entries (163→165). par/difficulty flow via `toSummary` (par-tiers cycle).

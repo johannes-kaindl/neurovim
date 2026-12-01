@@ -1,12 +1,8 @@
 # Reference — The five ports
 
-> **Diátaxis: Reference.** The interfaces in `packages/core/src/ports/` — their exact
-> members and who implements them. Why the core is split this way is in
-> [Explanation → Architecture](../explanation/architecture.md).
+> **Diátaxis: Reference.** The interfaces in `packages/core/src/ports/` — their exact members and who implements them. Why the core is split this way is in [Explanation → Architecture](../explanation/architecture.md).
 
-All five are exported through the core barrel `packages/core/src/index.ts`. The engines
-(`MissionEngine`, `ProgressionEngine`, `GlitchEngine`, `MetricsTracker`, …) are pure and do
-**not** consume ports; adapters wire ports to engines (D17/D19e).
+All five are exported through the core barrel `packages/core/src/index.ts`. The engines (`MissionEngine`, `ProgressionEngine`, `GlitchEngine`, `MetricsTracker`, …) are pure and do **not** consume ports; adapters wire ports to engines (D17/D19e).
 
 ## Overview
 
@@ -51,9 +47,7 @@ interface StoragePort {
 | Object store | `kv` |
 | Default key (main state) | `pluginData` |
 
-Not stored through this port: device-local preferences in `localStorage` —
-`neurovim:ui` (display + audio, `ui/settings.ts`) and `neurovim:uplink` (endpoint + model,
-`uplink.ts`).
+Not stored through this port: device-local preferences in `localStorage` — `neurovim:ui` (display + audio, `ui/settings.ts`) and `neurovim:uplink` (endpoint + model, `uplink.ts`).
 
 ## `ContentPort`
 
@@ -80,8 +74,7 @@ interface ContentPort {
 }
 ```
 
-`MissionFrontmatter` is defined in `packages/core/src/types.ts`; its fields are listed in
-[Content format](content-format.md#frontmatter--transmissions-and-katas).
+`MissionFrontmatter` is defined in `packages/core/src/types.ts`; its fields are listed in [Content format](content-format.md#frontmatter--transmissions-and-katas).
 
 ## `UiHost`
 
@@ -119,8 +112,7 @@ interface LlmPort {
 | `unavailable` | nothing answered — unreachable, unconfigured, no endpoint |
 | `failed` | something answered, but not with a usable completion |
 
-`complete()` never throws. `partial` carries whatever streamed before a failure. The port has
-no HTTP member: status lines go into `detail`.
+`complete()` never throws. `partial` carries whatever streamed before a failure. The port has no HTTP member: status lines go into `detail`.
 
 | In-core callers | File |
 |---|---|

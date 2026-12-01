@@ -73,6 +73,7 @@ describe('getDivergentLines', () => {
 - [ ] **Step 2: Run to verify it fails**
 
 Run: `npm test --workspace @neurovim/core -- diff.test.ts`
+
 Expected: FAIL — `getDivergentLines is not a function` / no exported member.
 
 - [ ] **Step 3: Implement** — append to `packages/core/src/utils/diff.ts`:
@@ -99,6 +100,7 @@ export function getDivergentLines(current: string, solution: string): number[] {
 - [ ] **Step 4: Run to verify it passes**
 
 Run: `npm test --workspace @neurovim/core -- diff.test.ts`
+
 Expected: PASS (existing `getDiff` + new `getDivergentLines` blocks green).
 
 - [ ] **Step 5: Commit**
@@ -145,6 +147,7 @@ describe('getCipherQuote still works', () => {
 - [ ] **Step 2: Run to verify it fails**
 
 Run: `npm test --workspace @neurovim/core -- cipher-quotes.test.ts`
+
 Expected: FAIL — `guideWhyFor is not a function`.
 
 - [ ] **Step 3: Implement** — in `packages/core/src/data/cipher-quotes.ts`:
@@ -187,6 +190,7 @@ export function guideWhyFor(category: string | null): string {
 - [ ] **Step 4: Run to verify it passes**
 
 Run: `npm test --workspace @neurovim/core -- cipher-quotes.test.ts`
+
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
@@ -276,6 +280,7 @@ describe('deriveGuidance', () => {
 - [ ] **Step 2: Run to verify it fails**
 
 Run: `npm test --workspace @neurovim/core -- GuidanceEngine.test.ts`
+
 Expected: FAIL — cannot find module `../src/engine/GuidanceEngine`.
 
 - [ ] **Step 3: Implement** — create `packages/core/src/engine/GuidanceEngine.ts`:
@@ -371,6 +376,7 @@ export * from './engine/GuidanceEngine';
 - [ ] **Step 5: Run to verify it passes**
 
 Run: `npm test --workspace @neurovim/core -- GuidanceEngine.test.ts`
+
 Expected: PASS (all `deriveGuidance` / `verbosityTier` / `skillTagFor` assertions green).
 
 - [ ] **Step 6: Commit**
@@ -443,6 +449,7 @@ why: "Modes are the spine of everything you'll touch. Get them wrong and the too
 - [ ] **Step 6: Rebuild generated content**
 
 Run: `npm run build:content`
+
 Expected: `[content build] N entries → …` printed; `packages/content/src/generated/content.ts` now contains `"why": "Modes are the spine…"` and `"summary"` for M-01.
 
 - [ ] **Step 7: Write the wiring test** — create `packages/adapter-web/test/guidance-wiring.test.ts`:
@@ -493,8 +500,11 @@ describe('guidance wiring', () => {
 - [ ] **Step 8: Run the wiring test + typecheck**
 
 Run: `npm test --workspace @neurovim/adapter-web -- guidance-wiring.test.ts`
+
 Expected: PASS.
+
 Run: `npm run typecheck`
+
 Expected: all 4 workspaces green (new `MissionFrontmatter`/`PluginData` fields compile).
 
 - [ ] **Step 9: Commit**
@@ -705,7 +715,9 @@ export function BriefingView({ missionId, title, briefingBody, onBegin, onBack, 
 - [ ] **Step 6: Typecheck + dev verify**
 
 Run: `npm run typecheck`
+
 Expected: 4 workspaces green.
+
 Run: `npm run dev` → open http://localhost:5173/ → NEXUS ⌨ opens the overlay; tabs switch Cheat-Sheet ↔ Manual; open a briefing → ⌨ Reference works; open a mission → ⌨ Keys works. Esc closes; focus returns.
 
 - [ ] **Step 7: Commit**
@@ -1066,7 +1078,9 @@ function nextSummary(id: string): { mission_id: string; title: string; category:
 - [ ] **Step 6: Typecheck + dev verify**
 
 Run: `npm run typecheck`
+
 Expected: 4 workspaces green.
+
 Run: `npm run dev` → open a mission: the rail shows Objective/Why/Keys at level 1; 📌 pins open, — sets quiet (rail collapses to spine ◢, expandable); ↳ reveal corruption highlights the differing lines; ↳ Manual opens the overlay.
 
 - [ ] **Step 7: Commit**
@@ -1207,6 +1221,7 @@ export function BriefingView({ missionId, title, briefingBody, skillTag, why, le
 - [ ] **Step 6: Typecheck + dev verify**
 
 Run: `npm run typecheck` → green.
+
 Run: `npm run dev` → open a briefing: the "What you'll learn / Why / Leads to" panel renders; complete a mission → the result modal shows the CIPHER debrief line at the top.
 
 - [ ] **Step 7: Commit**
@@ -1281,6 +1296,7 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 - [ ] **Step 4: Typecheck + dev verify**
 
 Run: `npm run typecheck` → green.
+
 Run: `npm run dev` → NEXUS shows the active mission with a `START HERE` pill, unlocked-not-done rows show a skill-tag (hidden once you reach level 6+), and the legend explains M/KATA/RAVEN/Archive.
 
 - [ ] **Step 5: Commit**
@@ -1411,7 +1427,9 @@ describe('guidance persistence flags', () => {
 - [ ] **Step 5: Run the test + typecheck**
 
 Run: `npm test --workspace @neurovim/adapter-web -- guidance-wiring.test.ts` → PASS.
+
 Run: `npm run typecheck` → green.
+
 Run: `npm run dev` → with fresh storage (or clear IndexedDB) the primer appears once over Welcome; Skip/Begin/Esc dismiss it and it does not return on reload.
 
 - [ ] **Step 6: Commit**
@@ -1431,13 +1449,12 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 - Modify: every `*-TRANSMISSION-*.md` under `packages/content/src/content/` that lacks a `why:` (and the KATA TRANSMISSIONs).
 - Modify: `packages/content/src/generated/content.ts` (via rebuild)
 
-> This is bounded content authoring, not code. Until a mission has `why:`, the deterministic
-> `guideWhyFor(category)` fallback already covers it (shipped in Task 3) — so this task can be
-> done in one pass or incrementally. Use M-01 as the template.
+> This is bounded content authoring, not code. Until a mission has `why:`, the deterministic `guideWhyFor(category)` fallback already covers it (shipped in Task 3) — so this task can be done in one pass or incrementally. Use M-01 as the template.
 
 - [ ] **Step 1: List the missions still missing `why:`**
 
 Run: `grep -rL '^why:' packages/content/src/content --include='*-TRANSMISSION-*.md'`
+
 Expected: the missions not yet authored (M-02 … M-16, R-01 … R-24, KATA-01 … KATA-14).
 
 - [ ] **Step 2: Author one `why:` line per mission**
@@ -1451,7 +1468,9 @@ Guidance: keep it to one sentence, second person or imperative, tied to the skil
 - [ ] **Step 3: Rebuild + verify the gate**
 
 Run: `npm run build:content`
+
 Run: `npm run typecheck && npm test`
+
 Expected: build prints entry counts; typecheck + tests green; `git status` shows the regenerated `content.ts`.
 
 - [ ] **Step 4: Commit**
@@ -1471,6 +1490,7 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 - [ ] **Step 1: Run the full quality gate**
 
 Run: `npm run typecheck && npm test && npm run build:web`
+
 Expected: 4 workspaces typecheck green; all tests green (182 prior + new core/web tests); web build succeeds (watch the bundle-budget note — the rail/overlay/primer are small; the Manual reuses the already-lazy `marked`).
 
 - [ ] **Step 2: Manual smoke pass (`npm run dev`)** — confirm the full journey end-to-end: first-run primer → NEXUS (START HERE + skill-tags + legend) → briefing (learn/why/leads-to + ⌨ Reference) → mission (Comms-Rail Objective/Why/Keys, pin open/quiet, ↳ reveal corruption, ↳ Manual) → submit → result debrief. Then level past 6 (or temporarily force `level`) and confirm the rail/tags recede (Tier 2).

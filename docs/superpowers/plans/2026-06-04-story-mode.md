@@ -67,6 +67,7 @@ describe('unlockLevelFor', () => {
 - [ ] **Step 2: Run tests to verify they fail**
 
 Run: `npm test --workspace @neurovim/core -- ProgressionEngine`
+
 Expected: FAIL — `backfillUnlocks`/`unlockLevelFor` are not defined.
 
 - [ ] **Step 3: Add `unlockLevelFor` to `levels.ts`**
@@ -110,6 +111,7 @@ Add `DEFAULT_PLUGIN_DATA` to the existing `'../types'` import (it currently impo
 - [ ] **Step 5: Run tests to verify they pass**
 
 Run: `npm test --workspace @neurovim/core -- ProgressionEngine`
+
 Expected: PASS.
 
 - [ ] **Step 6: Commit**
@@ -167,6 +169,7 @@ import { UNLOCK_MAP } from '@neurovim/core';
 - [ ] **Step 3: Typecheck + tests**
 
 Run: `npm run typecheck && npm test --workspace @neurovim/adapter-obsidian`
+
 Expected: GREEN (typecheck clean; the 6 obsidian tests still pass — they don't touch `loadData_`).
 
 - [ ] **Step 4: Commit**
@@ -337,6 +340,7 @@ with:
 - [ ] **Step 7: Typecheck**
 
 Run: `npm run typecheck`
+
 Expected: GREEN.
 
 - [ ] **Step 8: Commit**
@@ -398,6 +402,7 @@ html[data-fx="off"] .nv-just-unlocked { animation: none; }
 - [ ] **Step 4: Build + typecheck**
 
 Run: `npm run typecheck && npm run build:web`
+
 Expected: GREEN + `✓ built`.
 
 - [ ] **Step 5: Commit**
@@ -478,6 +483,7 @@ In `styles.css`, near `.nv-card`:
 - [ ] **Step 4: Typecheck + build**
 
 Run: `npm run typecheck && npm run build:web`
+
 Expected: GREEN + `✓ built`.
 
 - [ ] **Step 5: Commit**
@@ -496,11 +502,13 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 - [ ] **Step 1: Run the full gate**
 
 Run: `npm run typecheck && npm test && npm run build:content && npm run build:web`
+
 Expected: typecheck clean; all tests green (core gains the backfill/unlockLevelFor tests, ~181 total); content in sync; web build `✓ built`.
 
 - [ ] **Step 2: Confirm working tree clean**
 
 Run: `git status --short`
+
 Expected: empty.
 
 ---

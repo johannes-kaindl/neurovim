@@ -12,15 +12,9 @@ Moved verbatim from AGENTS.md (CORE-AGENT-15).
 | `UiHost` | Mount container for Preact trees | no class — `HubView` (`ItemView`) + `ResultModal` (`Modal`) | no class — `main.tsx` calls Preact `render()` |
 | `LlmPort` | One streaming LLM completion (transport-neutral) | `CorePortAdapter` over `CipherClient` (obsidian-kit chat client) + `EndpointResolver` | `WebLlm` over the vendored code-kit `llm-stream` (fetch + SSE) |
 
-**Important (D17/D19e):** the engines are **pure functions** and do **not**
-consume the ports directly — the adapters wire ports ↔ engines. An `AudioPort`
-once existed but was removed: `AudioEngine` is already platform-neutral +
-injectable, so the wrapper was redundant. In `adapter-web` only `StoragePort` and
-`LlmPort` exist as classes; the other three are satisfied by direct wiring.
+**Important (D17/D19e):** the engines are **pure functions** and do **not** consume the ports directly — the adapters wire ports ↔ engines. An `AudioPort` once existed but was removed: `AudioEngine` is already platform-neutral + injectable, so the wrapper was redundant. In `adapter-web` only `StoragePort` and `LlmPort` exist as classes; the other three are satisfied by direct wiring.
 
-→ Why it is cut this way: [`docs/dev/explanation/architecture.md`](docs/dev/explanation/architecture.md).
-Port signatures: [`docs/dev/reference/ports.md`](docs/dev/reference/ports.md). ADR-001 and the
-decision log (D1–D26) live in the separate design-prep workspace, not in this repo.
+→ Why it is cut this way: [`docs/dev/explanation/architecture.md`](docs/dev/explanation/architecture.md). Port signatures: [`docs/dev/reference/ports.md`](docs/dev/reference/ports.md). ADR-001 and the decision log (D1–D26) live in the separate design-prep workspace, not in this repo.
 
 
 ## File layout

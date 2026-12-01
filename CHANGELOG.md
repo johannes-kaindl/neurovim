@@ -1,8 +1,6 @@
 # Changelog
 
-All notable changes to this project are documented here. The format is based on
-[Keep a Changelog](https://keepachangelog.com/), and the project aims to follow
-[Semantic Versioning](https://semver.org/).
+All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/), and the project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
@@ -46,251 +44,108 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 - **`objective` field and an always-visible objective panel.** Content: a YAML list in the transmission frontmatter; core: `MissionFrontmatter.objective` and `splitInlineCode` to set exact strings apart. A content gate requires an objective for every mission and every new word of a solution to be named in it or already in the text.
-- **`MissionGenerator` + `kataPrompt` in the core** — an authoring-side generator for
-  KATA drills, and the second consumer of `LlmPort` (the first at a non-chat call site,
-  which is where the port's optional streaming callback finally earns its "optional").
-  The model is never asked for an exercise: it writes a *clean* document plus typed,
-  reversible corruptions, and `GlitchEngine` derives the exercise from those. The
-  solution is therefore the clean text by identity rather than by inspection, which is
-  the property three waves of hand-written missions lacked.
-  - Refusals are typed, not thrown: `llm`, `unparseable`, `schema`,
-    `unsupported-category`, `skill-mismatch`, `glitch-shape`, `glitch-miss`, `presolved`.
-    No retry lives in the core — an author wants to see what went wrong where a runtime
-    would roll again.
-  - `glitch-miss` guards the hole the construction leaves open, and it counts *effects*
-    rather than applications. `applyGlitches` drops a corruption whose
-    `target_line_pattern` is absent, and silently no-ops one whose `target_word` is not
-    on the line it matched — while still recording it as applied. Either way the drill
-    announces more corruptions than it ships; in the limit, a presolved one. Both were
-    observed against a real model within the first three generated drafts.
-  - `glitch-shape` guards what derivability alone cannot: whether a corruption does what
-    its own type promises. A `caps_word` that also appends punctuation still diffs
-    cleanly against the solution, but `ciw` no longer repairs it — the drill quietly
-    breaks the skill it advertises. Word fields must be single word-character runs, since
-    an apostrophe or hyphen splits the inner-word object in two (measured on `CNFIRM'D`
-    for `confirmed`).
-  - Only categories whose corruptions have an inverse vim operation can be generated
-    (`navigation`, `operators`, `text-objects`, `editing`, `fundamentals`). `regex`
-    — 26 of the 54 missions — `visual-block`, `registers`, `marks-macros` and
-    `ex-commands` are declined outright rather than served badly.
-- **`WebLlm` — the web target's `LlmPort` implementation**, over three modules vendored
-  verbatim from `code-kit` (`web/llm-stream`, `pure/sse`, `pure/error_body`, pinned in
-  `packages/adapter-web/src/vendor/code-kit/VENDOR.json`). The transport was already
-  written and tested upstream; what is new here is the translation between two error
-  surfaces that do not line up — the transport throws and loses the partial, while
-  `LlmPort.complete()` returns one of four kinds and never drops what already streamed.
-  - A deadline and a caller abort both arrive as an indistinguishable `AbortError`, so
-    `WebLlm` owns the controller that fires either one and remembers which it was.
-  - A dead server, Chromium's Local-Network-Access denial and Safari's mixed-content
-    block are one identical `TypeError: Failed to fetch`. The message says which browser
-    refused and whether asking again can help — measured 2026-08-21: Chromium grants the
-    whole loopback space on one click and remembers it, Safari offers no permission at
-    all. The UI therefore never offers a retry that provably cannot work.
-  - HTTP `404/502/503/504` read as `unavailable` ("no service at this address" — the
-    `/v1` pitfall from the setup guide), every other status as `failed` ("the service
-    answered and said no"), with the server's own message pulled from its error envelope.
+- **`MissionGenerator` + `kataPrompt` in the core** — an authoring-side generator for KATA drills, and the second consumer of `LlmPort` (the first at a non-chat call site, which is where the port's optional streaming callback finally earns its "optional"). The model is never asked for an exercise: it writes a *clean* document plus typed, reversible corruptions, and `GlitchEngine` derives the exercise from those. The solution is therefore the clean text by identity rather than by inspection, which is the property three waves of hand-written missions lacked.
+  - Refusals are typed, not thrown: `llm`, `unparseable`, `schema`, `unsupported-category`, `skill-mismatch`, `glitch-shape`, `glitch-miss`, `presolved`. No retry lives in the core — an author wants to see what went wrong where a runtime would roll again.
+  - `glitch-miss` guards the hole the construction leaves open, and it counts *effects* rather than applications. `applyGlitches` drops a corruption whose `target_line_pattern` is absent, and silently no-ops one whose `target_word` is not on the line it matched — while still recording it as applied. Either way the drill announces more corruptions than it ships; in the limit, a presolved one. Both were observed against a real model within the first three generated drafts.
+  - `glitch-shape` guards what derivability alone cannot: whether a corruption does what its own type promises. A `caps_word` that also appends punctuation still diffs cleanly against the solution, but `ciw` no longer repairs it — the drill quietly breaks the skill it advertises. Word fields must be single word-character runs, since an apostrophe or hyphen splits the inner-word object in two (measured on `CNFIRM'D` for `confirmed`).
+  - Only categories whose corruptions have an inverse vim operation can be generated (`navigation`, `operators`, `text-objects`, `editing`, `fundamentals`). `regex` — 26 of the 54 missions — `visual-block`, `registers`, `marks-macros` and `ex-commands` are declined outright rather than served badly.
+- **`WebLlm` — the web target's `LlmPort` implementation**, over three modules vendored verbatim from `code-kit` (`web/llm-stream`, `pure/sse`, `pure/error_body`, pinned in `packages/adapter-web/src/vendor/code-kit/VENDOR.json`). The transport was already written and tested upstream; what is new here is the translation between two error surfaces that do not line up — the transport throws and loses the partial, while `LlmPort.complete()` returns one of four kinds and never drops what already streamed.
+  - A deadline and a caller abort both arrive as an indistinguishable `AbortError`, so `WebLlm` owns the controller that fires either one and remembers which it was.
+  - A dead server, Chromium's Local-Network-Access denial and Safari's mixed-content block are one identical `TypeError: Failed to fetch`. The message says which browser refused and whether asking again can help — measured 2026-08-21: Chromium grants the whole loopback space on one click and remembers it, Safari offers no permission at all. The UI therefore never offers a retry that provably cannot work.
+  - HTTP `404/502/503/504` read as `unavailable` ("no service at this address" — the `/v1` pitfall from the setup guide), every other status as `failed` ("the service answered and said no"), with the server's own message pulled from its error envelope.
   - Not wired into the app: nothing yet chooses an endpoint or a model.
-- **`npm run generate:kata`** (`scripts/generate-kata.mjs`) — the consumer half: endpoint,
-  model, retry policy and the fact that HTTP is involved all live here, behind `LlmPort`.
-  Drafts land in `packages/content/src/_drafts/`, which `build.mjs` does not scan; nothing
-  reaches the SSOT until a human moves it, at which point the three content gates apply
-  unchanged. Generated drafts carry a `generated_by` frontmatter stamp.
+- **`npm run generate:kata`** (`scripts/generate-kata.mjs`) — the consumer half: endpoint, model, retry policy and the fact that HTTP is involved all live here, behind `LlmPort`. Drafts land in `packages/content/src/_drafts/`, which `build.mjs` does not scan; nothing reaches the SSOT until a human moves it, at which point the three content gates apply unchanged. Generated drafts carry a `generated_by` frontmatter stamp.
 
-- **The CIPHER uplink is reachable in the web app** — `src/uplink.ts` (settings + wiring) and
-  `ui/UplinkPanel.tsx` (the surface in the NEXUS). It is **off by default** and connects only
-  after a deliberate press, which is the whole design rather than a default: a Local Network
-  Access refusal is stored per origin and permanently, so a permission prompt that appears
-  unasked gets dismissed by reflex — and that one reflex would cost the feature forever, with no
-  way back from inside the page.
-  - Nothing reaches the network before the click, not even a preflight probe (measured in a real
-    Chrome: 0 requests to the configured host on load). Endpoint and model persist in
-    localStorage as device-local prefs, never in `PluginData` — an address has no business
-    travelling in a save file.
-  - **No "try again" button in any branch.** After a refusal the next attempt fails instantly
-    and silently, so a retry would promise what it cannot deliver; the panel shows `WebLlm`'s
-    browser-specific hint instead, which names the way back through the browser's own settings —
-    or says plainly that Safari has none.
-  - **Connect fetches the model catalogue** (`/models`) instead of pinging with a completion:
-    cheaper, and it cannot fail over a model name the player has not picked yet. The field then
-    becomes a dropdown, free text (server serves a model but publishes no list), or a locked
-    field with the server's own refusal text — decided by code-kit's `resolveModelChoice`, whose
-    invariant keeps a `<select>` from silently rewriting a saved model name.
+- **The CIPHER uplink is reachable in the web app** — `src/uplink.ts` (settings + wiring) and `ui/UplinkPanel.tsx` (the surface in the NEXUS). It is **off by default** and connects only after a deliberate press, which is the whole design rather than a default: a Local Network Access refusal is stored per origin and permanently, so a permission prompt that appears unasked gets dismissed by reflex — and that one reflex would cost the feature forever, with no way back from inside the page.
+  - Nothing reaches the network before the click, not even a preflight probe (measured in a real Chrome: 0 requests to the configured host on load). Endpoint and model persist in localStorage as device-local prefs, never in `PluginData` — an address has no business travelling in a save file.
+  - **No "try again" button in any branch.** After a refusal the next attempt fails instantly and silently, so a retry would promise what it cannot deliver; the panel shows `WebLlm`'s browser-specific hint instead, which names the way back through the browser's own settings — or says plainly that Safari has none.
+  - **Connect fetches the model catalogue** (`/models`) instead of pinging with a completion: cheaper, and it cannot fail over a model name the player has not picked yet. The field then becomes a dropdown, free text (server serves a model but publishes no list), or a locked field with the server's own refusal text — decided by code-kit's `resolveModelChoice`, whose invariant keeps a `<select>` from silently rewriting a saved model name.
   - Nothing calls `complete()` yet: `CipherUplink` still needs a chat surface in the web app.
 
 ### Fixed
-- **`npm run build:manual` had been broken since `adapter-obsidian` was removed.**
-  `gen-manual.mjs` relied on `esbuild` being hoisted from that workspace's dependencies;
-  when the workspace went, so did the package. It is now an explicit root devDependency.
-  The command is not part of `npm test`, which is why the break went unnoticed.
-- **The upstream-contract gate accused a consumer of hand-editing when its sync script
-  had stamped a provenance line.** `check-consumers` hashes whole files, so an origin
-  comment written by a vendoring script is indistinguishable from an edit — every copy
-  reads as `violated`, and the message sends whoever investigates into the wrong repo.
-  A consumer may now declare its stamp as `provenanceHeader` in `consumers.json`; the
-  declared lines are verified against the pattern and cut off, never skipped unchecked,
-  and the body below must still match the source byte for byte. A broken preamble is
-  reported as its own breach rather than as an edit. Without a declaration nothing
-  changes. Found in `code-kit`, which vendored this script — `vim-dojo` already stamps
-  its `obsidian-kit` tree, so the break here was one habit away.
+- **`npm run build:manual` had been broken since `adapter-obsidian` was removed.** `gen-manual.mjs` relied on `esbuild` being hoisted from that workspace's dependencies; when the workspace went, so did the package. It is now an explicit root devDependency. The command is not part of `npm test`, which is why the break went unnoticed.
+- **The upstream-contract gate accused a consumer of hand-editing when its sync script had stamped a provenance line.** `check-consumers` hashes whole files, so an origin comment written by a vendoring script is indistinguishable from an edit — every copy reads as `violated`, and the message sends whoever investigates into the wrong repo. A consumer may now declare its stamp as `provenanceHeader` in `consumers.json`; the declared lines are verified against the pattern and cut off, never skipped unchecked, and the body below must still match the source byte for byte. A broken preamble is reported as its own breach rather than as an edit. Without a declaration nothing changes. Found in `code-kit`, which vendored this script — `vim-dojo` already stamps its `obsidian-kit` tree, so the break here was one habit away.
 
 ## [0.2.6] — 2026-08-19
 
-This repo became an explicit upstream. Two capabilities that grew in the Obsidian consumer
-moved into the core under a written rule, the dead adapter went, and the contract is now
-measured on every test run rather than asserted in prose.
+This repo became an explicit upstream. Two capabilities that grew in the Obsidian consumer moved into the core under a written rule, the dead adapter went, and the contract is now measured on every test run rather than asserted in prose.
 
 ### Fixed
-- **The web app counted keystrokes the game does not score.** Modifier presses and
-  navigation inside the editor inflated the count, so a run could miss its par tier
-  while being played correctly. It now counts what the scoring actually rewards.
+- **The web app counted keystrokes the game does not score.** Modifier presses and navigation inside the editor inflated the count, so a run could miss its par tier while being played correctly. It now counts what the scoring actually rewards.
 
 ### Added
-- **Upstream contract + back-flow rule** (`AGENTS.md`, `README.md` § Consumers). The
-  vendor surface is `packages/core/src` + `packages/content/src`; `adapter-web` is a
-  consumer of it like any other, with no privileged access. A capability that grows in a
-  consumer moves up when it concerns the game rather than the platform — decided by a
-  three-part test, applied before a second consumer needs it.
-- **`scripts/check-consumers.mjs` in the test gate** — measures pin lag and verbatim
-  status per consumer and regenerates `CONSUMERS.md`. An edited vendored copy is red; a
-  pin that trails is yellow, because consumers keep their own release cadence. A missing
-  consumer is skipped, so the gate stays green in foreign clones.
-- **Keystroke tracing in the core** — `RunTrace`, `buildRunTrace`, the append-only
-  `TraceStore`, and a `MetricsTracker` that records as well as counts, driven by an
-  injected clock. First application of the back-flow rule; it came up from `vim-dojo`.
-- **`LlmPort` — the fifth port**, plus `CipherUplink` as its caller in the core. The
-  game-facing half of the CIPHER uplink now lives upstream: chat and debrief prompt
-  building, the chat session, and the turn choreography that used to sit untested in
-  the Obsidian consumer's `main.ts`. The port is streaming and transport-neutral —
-  failures are `aborted`, `timeout`, `unavailable` or `failed`, deliberately not HTTP
-  status codes, so a consumer over a socket or a local process fits it too. Endpoint
-  resolution, retry, model choice, SSE and reasoning suppression stay in the consumer,
-  behind `complete()`.
+- **Upstream contract + back-flow rule** (`AGENTS.md`, `README.md` § Consumers). The vendor surface is `packages/core/src` + `packages/content/src`; `adapter-web` is a consumer of it like any other, with no privileged access. A capability that grows in a consumer moves up when it concerns the game rather than the platform — decided by a three-part test, applied before a second consumer needs it.
+- **`scripts/check-consumers.mjs` in the test gate** — measures pin lag and verbatim status per consumer and regenerates `CONSUMERS.md`. An edited vendored copy is red; a pin that trails is yellow, because consumers keep their own release cadence. A missing consumer is skipped, so the gate stays green in foreign clones.
+- **Keystroke tracing in the core** — `RunTrace`, `buildRunTrace`, the append-only `TraceStore`, and a `MetricsTracker` that records as well as counts, driven by an injected clock. First application of the back-flow rule; it came up from `vim-dojo`.
+- **`LlmPort` — the fifth port**, plus `CipherUplink` as its caller in the core. The game-facing half of the CIPHER uplink now lives upstream: chat and debrief prompt building, the chat session, and the turn choreography that used to sit untested in the Obsidian consumer's `main.ts`. The port is streaming and transport-neutral — failures are `aborted`, `timeout`, `unavailable` or `failed`, deliberately not HTTP status codes, so a consumer over a socket or a local process fits it too. Endpoint resolution, retry, model choice, SSE and reasoning suppression stay in the consumer, behind `complete()`.
 
 ### Removed
-- **`packages/adapter-obsidian`** (2,397 lines). It was superseded by `vim-dojo`, the
-  plugin in the community store that vendors this core; nothing shipped from here, and
-  the package duplicated what the consumer does better. The workspace count drops from
-  four to three.
+- **`packages/adapter-obsidian`** (2,397 lines). It was superseded by `vim-dojo`, the plugin in the community store that vendors this core; nothing shipped from here, and the package duplicated what the consumer does better. The workspace count drops from four to three.
 
 ## [0.2.5] — 2026-08-13
 
 Four missions that could not be solved without knowing the answer, and a pass over how loud the interface is.
 
 ### Fixed
-- **Four unsolvable missions** — M-02, M-06 and KATA-03 asked for values (coordinates,
-  codewords) that appeared nowhere in the transmission or briefing, and M-03 required three
-  word replacements it never named. All four were only winnable by guessing. The missing
-  anchors were authored into the briefings, and two invariant tests now guard the class:
-  one comparing solution lines against the source, one checking every solution token.
-- **Frontmatter values reaching the UI as `[object Object]`** — a YAML map or list in a field
-  expecting a scalar (title, summary, tier) was stringified blindly. Scalars are now coerced
-  only from the primitives YAML can legitimately produce.
+- **Four unsolvable missions** — M-02, M-06 and KATA-03 asked for values (coordinates, codewords) that appeared nowhere in the transmission or briefing, and M-03 required three word replacements it never named. All four were only winnable by guessing. The missing anchors were authored into the briefings, and two invariant tests now guard the class: one comparing solution lines against the source, one checking every solution token.
+- **Frontmatter values reaching the UI as `[object Object]`** — a YAML map or list in a field expecting a scalar (title, summary, tier) was stringified blindly. Scalars are now coerced only from the primitives YAML can legitimately produce.
 
 ### Changed
-- **Feel pass over the guidance layer** — the CIPHER comms rail steps back beside the editor
-  (dimmed edge, quieter key chips) so the text you are editing stays the loudest thing on
-  screen, while the unlock reveal on NEXUS gains glow: it fires once per level-up and is the
-  story mode's payoff. The Vim primer now waits for the Welcome screen to land instead of
-  mounting on top of it, and the reveal-corruption highlight reads more clearly.
-- **Moved off Codeberg** — the project now lives on [git.jkaindl.de](https://git.jkaindl.de/jkaindl/NeuroVIM)
-  with GitHub as the mirror, and the web app is served from
-  **https://pages.jkaindl.de/neurovim-standalone/**. The old Codeberg Pages URL is retired.
+- **Feel pass over the guidance layer** — the CIPHER comms rail steps back beside the editor (dimmed edge, quieter key chips) so the text you are editing stays the loudest thing on screen, while the unlock reveal on NEXUS gains glow: it fires once per level-up and is the story mode's payoff. The Vim primer now waits for the Welcome screen to land instead of mounting on top of it, and the reveal-corruption highlight reads more clearly.
+- **Moved off Codeberg** — the project now lives on [git.jkaindl.de](https://git.jkaindl.de/jkaindl/NeuroVIM) with GitHub as the mirror, and the web app is served from **https://pages.jkaindl.de/neurovim-standalone/**. The old Codeberg Pages URL is retired.
 
 ## [0.2.4] — 2026-06-15
 
 Diegetic guidance: CIPHER now coaches you in character, adaptively, across the whole journey.
 
 ### Added
-- **Diegetic guidance (Guidance-Backbone)** — CIPHER coaches you in character throughout: a
-  **Comms-Rail** beside the editor (Objective · Why · Keys · reveal-corruption), guidance
-  threaded through the Briefing, NEXUS, and Result screens, and a first-run **Vim primer**.
-  Guidance is **adaptive** — verbose for new operators, receding as you rank up — with a pin
-  to keep it open or quiet. A single unified **Reference overlay** replaces the former
-  Cheatsheet overlay.
-- **Player manual** — a [Diátaxis](https://diataxis.fr/)-structured guide under `docs/manual/`
-  (tutorial · how-to · reference · explanation), linked from the README. Its Vim keymap and
-  rank/unlock reference are generated from the game data, so they can't drift.
-- **Eight new lore artifacts** — FRAGMENT-11–14, LOOT-07–09 (level 7/8/10 unlocks), and a
-  `THE RAVEN` reference doc, closing open story threads.
+- **Diegetic guidance (Guidance-Backbone)** — CIPHER coaches you in character throughout: a **Comms-Rail** beside the editor (Objective · Why · Keys · reveal-corruption), guidance threaded through the Briefing, NEXUS, and Result screens, and a first-run **Vim primer**. Guidance is **adaptive** — verbose for new operators, receding as you rank up — with a pin to keep it open or quiet. A single unified **Reference overlay** replaces the former Cheatsheet overlay.
+- **Player manual** — a [Diátaxis](https://diataxis.fr/)-structured guide under `docs/manual/` (tutorial · how-to · reference · explanation), linked from the README. Its Vim keymap and rank/unlock reference are generated from the game data, so they can't drift.
+- **Eight new lore artifacts** — FRAGMENT-11–14, LOOT-07–09 (level 7/8/10 unlocks), and a `THE RAVEN` reference doc, closing open story threads.
 
 ### Changed
-- **Canon pass** across all content — one unified timeline, a single 10-level rank table, and
-  consistent clearance levels.
-- NEXUS skill tags now use the muted secondary-text color instead of the full accent, so they
-  read as quiet annotations beside the mission titles rather than competing with them.
+- **Canon pass** across all content — one unified timeline, a single 10-level rank table, and consistent clearance levels.
+- NEXUS skill tags now use the muted secondary-text color instead of the full accent, so they read as quiet annotations beside the mission titles rather than competing with them.
 
 ### Fixed
-- **26 presolved / unsolvable missions** — 23 missions (Arc II and several KATAs) shipped with
-  the corrupted transmission already identical to the solution, so they could be "won" without
-  editing; their corrupted start states were re-authored and Vim-verified. Three genuinely
-  unsolvable missions were also fixed, and a content-gate test now guards against regressions.
+- **26 presolved / unsolvable missions** — 23 missions (Arc II and several KATAs) shipped with the corrupted transmission already identical to the solution, so they could be "won" without editing; their corrupted start states were re-authored and Vim-verified. Three genuinely unsolvable missions were also fixed, and a content-gate test now guards against regressions.
 
 ## [0.2.3] — 2026-06-04
 
-First **signed + notarized** desktop release (the macOS signing wired in 0.2.2 is now
-active with credentials in place — the `.dmg` opens without a Gatekeeper warning).
+First **signed + notarized** desktop release (the macOS signing wired in 0.2.2 is now active with credentials in place — the `.dmg` opens without a Gatekeeper warning).
 
 ### Added
-- **Story-Mode** — the web app now unlocks missions, KATAs, and LOOT **progressively** as
-  you level up, instead of everything being open. The NEXUS gates from your unlock state
-  (locked rows show the level they need), level-ups reveal new content with a "mission
-  unlocked" animation + an unlocked-list in the result modal, and LOOT artifacts unlock as
-  rewards. Existing saves migrate cleanly.
-- **Three new KATAs** closing curriculum gaps: find-char motions `f/F/t/T/;/,` (Target
-  Lock), the dot command `.` (Echo), and the global command `:g` (Dragnet).
-- Mission **par-tier badges** surface on the NEXUS list (best gold/silver/bronze per
-  mission), not just in the result modal.
+- **Story-Mode** — the web app now unlocks missions, KATAs, and LOOT **progressively** as you level up, instead of everything being open. The NEXUS gates from your unlock state (locked rows show the level they need), level-ups reveal new content with a "mission unlocked" animation + an unlocked-list in the result modal, and LOOT artifacts unlock as rewards. Existing saves migrate cleanly.
+- **Three new KATAs** closing curriculum gaps: find-char motions `f/F/t/T/;/,` (Target Lock), the dot command `.` (Echo), and the global command `:g` (Dragnet).
+- Mission **par-tier badges** surface on the NEXUS list (best gold/silver/bronze per mission), not just in the result modal.
 
 ### Changed
-- **Arc 2 rebalanced** — the 24 encrypted missions now ramp smoothly in difficulty (1→5)
-  instead of plateauing, and three of them were re-themed away from regex into a
-  **visual-block** drill (Column Strike), a **macro** drill (Echo Chamber), and a
-  **named-register** drill (Dead Drop) to break the all-regex monoculture.
+- **Arc 2 rebalanced** — the 24 encrypted missions now ramp smoothly in difficulty (1→5) instead of plateauing, and three of them were re-themed away from regex into a **visual-block** drill (Column Strike), a **macro** drill (Echo Chamber), and a **named-register** drill (Dead Drop) to break the all-regex monoculture.
 
 ## [0.2.2] — 2026-06-03
 
 ### Added
-- **Par-tiers** — successful runs are scored by keystrokes against a per-mission par and
-  earn a **gold / silver / bronze** tier. Surfaced as a badge with an "almost there"
-  nudge in the result modal and a best-tier chip in the NEXUS list. Par is a deliberately
-  generous, difficulty-scaled default, overridable per mission via a `par_keystrokes`
-  frontmatter field; mission `difficulty` is now surfaced to the app. Pure core logic
-  (`ParTier`), web-only UI.
+- **Par-tiers** — successful runs are scored by keystrokes against a per-mission par and earn a **gold / silver / bronze** tier. Surfaced as a badge with an "almost there" nudge in the result modal and a best-tier chip in the NEXUS list. Par is a deliberately generous, difficulty-scaled default, overridable per mission via a `par_keystrokes` frontmatter field; mission `difficulty` is now surfaced to the app. Pure core logic (`ParTier`), web-only UI.
 
 ### Changed
-- **macOS desktop builds are now Developer ID-signed + notarized** — the `.dmg` opens
-  without a Gatekeeper warning. Wired into the desktop CI via the `APPLE_*` repository
-  secrets (`docs/DESKTOP.md`). Windows installers remain unsigned.
+- **macOS desktop builds are now Developer ID-signed + notarized** — the `.dmg` opens without a Gatekeeper warning. Wired into the desktop CI via the `APPLE_*` repository secrets (`docs/DESKTOP.md`). Windows installers remain unsigned.
 
 ## [0.2.1] — 2026-06-03
 
 ### Added
-- adapter-web test suite — WebStorage IndexedDB round-trip + a progression-persistence
-  contract test (the submit-flow's `addXp → recordCompletion → recordMissionRun` chain
-  through a real round-trip), the web target's first automated coverage.
-- CI gate that fails when `packages/content/src/generated` is stale (drifted from its
-  Markdown source), replacing the manual "always rebuild content" discipline.
-- Documented macOS Developer ID signing + notarization for the desktop build
-  (`docs/DESKTOP.md`).
+- adapter-web test suite — WebStorage IndexedDB round-trip + a progression-persistence contract test (the submit-flow's `addXp → recordCompletion → recordMissionRun` chain through a real round-trip), the web target's first automated coverage.
+- CI gate that fails when `packages/content/src/generated` is stale (drifted from its Markdown source), replacing the manual "always rebuild content" discipline.
+- Documented macOS Developer ID signing + notarization for the desktop build (`docs/DESKTOP.md`).
 
 ### Changed
-- **Relicensed from MIT to GNU AGPL-3.0**, then established a **dual-licensing model**
-  (open-source AGPL + a separate commercial license) with a Contributor License
-  Agreement — see `LICENSING.md`.
+- **Relicensed from MIT to GNU AGPL-3.0**, then established a **dual-licensing model** (open-source AGPL + a separate commercial license) with a Contributor License Agreement — see `LICENSING.md`.
 - README rewritten reader-first (internal/maintainer detail moved to `AGENTS.md`).
-- The Obsidian adapter now persists mission bests via the shared core
-  `ProgressionEngine.recordMissionRun` instead of a hand-rolled copy. Both targets now
-  store identical bests — notably `best_ks_per_min` is the max throughput across all
-  runs, not the value tied to the fastest time (the two adapters could previously
-  record a different "best" for the same run).
+- The Obsidian adapter now persists mission bests via the shared core `ProgressionEngine.recordMissionRun` instead of a hand-rolled copy. Both targets now store identical bests — notably `best_ks_per_min` is the max throughput across all runs, not the value tied to the fastest time (the two adapters could previously record a different "best" for the same run).
 - Workspace package versions reconciled to a single source of truth (were `0.0.0`).
 
 ### Fixed
-- The mission Result modal is now keyboard- and screen-reader-dismissable — Escape to
-  close, a Tab focus-trap, focus restored on close, and initial focus on the primary
-  action (it previously required a mouse click, against the design spec's a11y contract).
-- Favicon and Apple touch-icon paths now resolve under the Pages sub-paths
-  (`/neurovim/`, `/NeuroVIM/`); they were absolute and 404'd on both hosted deploys.
+- The mission Result modal is now keyboard- and screen-reader-dismissable — Escape to close, a Tab focus-trap, focus restored on close, and initial focus on the primary action (it previously required a mouse click, against the design spec's a11y contract).
+- Favicon and Apple touch-icon paths now resolve under the Pages sub-paths (`/neurovim/`, `/NeuroVIM/`); they were absolute and 404'd on both hosted deploys.
 
 ## [0.2.0] — 2026-05-30
 
@@ -301,9 +156,7 @@ Cinematic-CRT visual overhaul.
 - First-run audio hint; audio + reduce-effects toggles with visual audio-cue pendants.
 
 ### Changed
-- Full cinematic-CRT redesign across every surface (Welcome → NEXUS → Briefing →
-  Editor → Result → Sandbox): VT323 display + JetBrains Mono body, disciplined glow,
-  story-coupled colors (green = resistance, amber = CORP/locked, red = fail).
+- Full cinematic-CRT redesign across every surface (Welcome → NEXUS → Briefing → Editor → Result → Sandbox): VT323 display + JetBrains Mono body, disciplined glow, story-coupled colors (green = resistance, amber = CORP/locked, red = fail).
 - Accessibility pass: WCAG-AA contrast, ≥44px mobile tap targets, reduced-motion.
 - Header / terminal boxes drawn as CSS frames instead of box-drawing glyphs.
 
@@ -315,10 +168,8 @@ First public release of the standalone monorepo.
 - Platform-neutral `@neurovim/core` (game logic, Web Audio, Preact UI, four ports).
 - `@neurovim/content` — Markdown SSOT → generated typed manifest.
 - `@neurovim/adapter-obsidian` — Obsidian-plugin target (esbuild → `main.js`).
-- `@neurovim/adapter-web` — standalone web app (Vite SPA), feature-complete flow
-  Welcome → NEXUS → Briefing → Editor → Result + Sandbox.
-- Visual/UX polish pass: phosphor CodeMirror 6 theme + Vim-mode indicator,
-  type-aware briefing callouts, CRT scanline, self-hosted JetBrains Mono.
+- `@neurovim/adapter-web` — standalone web app (Vite SPA), feature-complete flow Welcome → NEXUS → Briefing → Editor → Result + Sandbox.
+- Visual/UX polish pass: phosphor CodeMirror 6 theme + Vim-mode indicator, type-aware briefing callouts, CRT scanline, self-hosted JetBrains Mono.
 - Native desktop app via Tauri v2 (macOS DMG ~3 MB) + multi-OS build CI.
 - Brand kit: Chrome Raven app icon, favicons, OpenGraph card.
 

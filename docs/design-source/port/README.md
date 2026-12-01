@@ -1,14 +1,8 @@
 # NeuroVim — Polish-Pass Port Package
 
-A drop-in port of the *Operative Console* mockup onto the **real** `@neurovim/adapter-web`
-codebase. It honours the spec's hard constraints: everything funnels through the six
-`--nv-*` tokens, **monospace-only (no web-font load)**, no new dependencies, and changes
-are CSS-first so the flow + 150 tests stay green.
+A drop-in port of the *Operative Console* mockup onto the **real** `@neurovim/adapter-web` codebase. It honours the spec's hard constraints: everything funnels through the six `--nv-*` tokens, **monospace-only (no web-font load)**, no new dependencies, and changes are CSS-first so the flow + 150 tests stay green.
 
-> The standalone HTML mockup (`NeuroVim — Operative Console.html`) is the *cinematic*
-> reference (web fonts, brighter green, CRT/HUD). This package is the **restrained Kuro
-> port** — the same structure and states, expressed through the real tokens, that's
-> actually safe to ship into the bundle.
+> The standalone HTML mockup (`NeuroVim — Operative Console.html`) is the *cinematic* reference (web fonts, brighter green, CRT/HUD). This package is the **restrained Kuro port** — the same structure and states, expressed through the real tokens, that's actually safe to ship into the bundle.
 
 ## Files
 
@@ -29,15 +23,10 @@ are CSS-first so the flow + 150 tests stay green.
 
 ## What needs a **small, additive** markup change (marked `[needs markup]` in CSS)
 
-1. **Mission states** — add a class to the `<li>` (or button) in `App.tsx`'s picker:
-   `nv-active` (current mission), `nv-done-row` (dim completed), `nv-locked` (locked tier).
-   The data already carries `locked`/`unlocked` and completion, so it's a className map.
-2. **Editor mode chip + HUD** — already wired in the provided `MissionEditor.tsx`
-   (`.nv-editor-status` / `.nv-mode-chip`). No work beyond using the new file.
-3. **XP gain flash** — when returning to NEXUS after a fresh clear, toggle
-   `.nv-gained` on `.nv-xpbar-fill` for ~700ms.
-4. **Sandbox run timer** — render a `.nv-sandbox-hud` (markup sketch below) during an
-   active RAVEN run for the prominent countdown the spec asks for (§9.5).
+1. **Mission states** — add a class to the `<li>` (or button) in `App.tsx`'s picker: `nv-active` (current mission), `nv-done-row` (dim completed), `nv-locked` (locked tier). The data already carries `locked`/`unlocked` and completion, so it's a className map.
+2. **Editor mode chip + HUD** — already wired in the provided `MissionEditor.tsx` (`.nv-editor-status` / `.nv-mode-chip`). No work beyond using the new file.
+3. **XP gain flash** — when returning to NEXUS after a fresh clear, toggle `.nv-gained` on `.nv-xpbar-fill` for ~700ms.
+4. **Sandbox run timer** — render a `.nv-sandbox-hud` (markup sketch below) during an active RAVEN run for the prominent countdown the spec asks for (§9.5).
 5. **Callout types** — apply the `markdown.ts` patch (see `markdown-callouts.md`).
 
 ### Sandbox run HUD markup sketch
@@ -49,20 +38,13 @@ are CSS-first so the flow + 150 tests stay green.
 ```
 
 ## New `:root` tokens (added to `styles.css`)
-`--nv-accent-hot`, `--nv-accent-dim`, `--nv-faint`, `--nv-line-hot`,
-`--nv-fail`, `--nv-warn`, `--nv-tip`, `--nv-co-*` (callout accents),
-`--nv-glow` (glow multiplier, set `0` to flatten), `--nv-backdrop`,
-`--nv-modal-shadow`, `--nv-scan` (CRT scanline opacity, default `0`).
+`--nv-accent-hot`, `--nv-accent-dim`, `--nv-faint`, `--nv-line-hot`, `--nv-fail`, `--nv-warn`, `--nv-tip`, `--nv-co-*` (callout accents), `--nv-glow` (glow multiplier, set `0` to flatten), `--nv-backdrop`, `--nv-modal-shadow`, `--nv-scan` (CRT scanline opacity, default `0`).
 
-All derive from or sit alongside the canonical six — retheming is still "edit the tokens."
-`color-mix()` is used for tints/glows so you never hand-mix hex.
+All derive from or sit alongside the canonical six — retheming is still "edit the tokens." `color-mix()` is used for tints/glows so you never hand-mix hex.
 
 ## Editor (CM6) before → after
-- **Before:** inline `EditorView.theme({ '&': fontSize/height/border, '.cm-content': fontFamily })`
-  → default light gutter, default cursor/selection, no mode feedback.
-- **After:** `neurovimTheme` (dark gutter, muted line numbers, accent active-line + gutter,
-  phosphor caret, vim block cursor via `.cm-fat-cursor`, accent selection, themed search /
-  vim command line / scrollbars) + `vimModeIndicator(setMode)` driving the NORMAL/INSERT/VISUAL chip.
+- **Before:** inline `EditorView.theme({ '&': fontSize/height/border, '.cm-content': fontFamily })` → default light gutter, default cursor/selection, no mode feedback.
+- **After:** `neurovimTheme` (dark gutter, muted line numbers, accent active-line + gutter, phosphor caret, vim block cursor via `.cm-fat-cursor`, accent selection, themed search / vim command line / scrollbars) + `vimModeIndicator(setMode)` driving the NORMAL/INSERT/VISUAL chip.
 
 ## Guardrails honoured
 - **Tokens, not hex** — new colours added as `:root` vars.

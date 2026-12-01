@@ -1,8 +1,6 @@
 # Reference — Desktop CI
 
-> **Diátaxis: Reference.** The Tauri installer pipeline in `.github/workflows/desktop.yml`.
-> To cut a release, follow [How-to → Release](../how-to/release.md); to build locally,
-> [How-to → Build the desktop app](../how-to/build-desktop-app.md).
+> **Diátaxis: Reference.** The Tauri installer pipeline in `.github/workflows/desktop.yml`. To cut a release, follow [How-to → Release](../how-to/release.md); to build locally, [How-to → Build the desktop app](../how-to/build-desktop-app.md).
 
 ## Where it runs
 
@@ -25,8 +23,7 @@
 | `ubuntu-22.04` | — | — | `.AppImage`, `.deb` |
 | `windows-latest` | — | — | `.exe`, `.msi` |
 
-`tauri.conf.json` sets `bundle.targets: "all"`, so each platform emits every bundle format its
-Tauri version supports.
+`tauri.conf.json` sets `bundle.targets: "all"`, so each platform emits every bundle format its Tauri version supports.
 
 ## Steps
 
@@ -49,8 +46,7 @@ Tauri version supports.
 | Windows | unsigned |
 | Linux | unsigned |
 
-Repository secrets (**GitHub → Settings → Secrets and variables → Actions**), all plain strings,
-passed to `tauri-action` as environment variables and consumed only by the macOS job:
+Repository secrets (**GitHub → Settings → Secrets and variables → Actions**), all plain strings, passed to `tauri-action` as environment variables and consumed only by the macOS job:
 
 | Secret | Content |
 |---|---|

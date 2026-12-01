@@ -79,8 +79,7 @@ git commit -m "feat(adapter-web): Sandbox pick — CRT frame + VT323 RAVEN heade
 ```tsx
   const [missKey, setMissKey] = useState(0);
 ```
-In `begin()`, reset it: add `setMissKey(0);` alongside the other resets.
-In `submit()`, in the `if (left > 0)` branch, after `setRemaining(left);` add `setMissKey((k) => k + 1);`.
+In `begin()`, reset it: add `setMissKey(0);` alongside the other resets. In `submit()`, in the `if (left > 0)` branch, after `setRemaining(left);` add `setMissKey((k) => k + 1);`.
 
 - [ ] **Step 2: Apply the flash to the run-HUD remaining cell.** In the active-phase markup, change the remaining cell to remount + flash on each miss:
 

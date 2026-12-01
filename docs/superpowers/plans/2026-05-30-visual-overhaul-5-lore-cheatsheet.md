@@ -110,6 +110,7 @@ export function listLore(): LoreSummary[] {
 - [ ] **Step 3: Rebuild generated content.** Run `npm run build:content`. Then confirm the regenerated manifest carries the new fragment titles:
 
 Run: `grep -c "Efficiency Report 7734" packages/content/src/generated/content.ts`
+
 Expected: `1` (the title is now in the generated frontmatter).
 
 - [ ] **Step 4: Verify** — `npm run typecheck` + `npm test` + `npm run build:web` green. Reason: `listLore()` returns 18 summaries (6 loot + 10 fragment + 2 ref); FRAGMENT summaries now carry real titles. Confirm `npm test` total is unchanged (153) — if a content test asserted a fragment fallback title, update it (and note the new count).

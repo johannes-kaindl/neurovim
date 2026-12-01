@@ -43,6 +43,7 @@ Append to `packages/content/test/content.test.ts` inside the `describe('listMiss
 - [ ] **Step 2: Run it to verify it fails**
 
 Run: `npm test --workspace @neurovim/content`
+
 Expected: FAIL — current difficulties dip (e.g. R-12=3 then R-13=2) and the last is 4, not 5.
 
 - [ ] **Step 3: Edit the 14 difficulty lines**
@@ -71,6 +72,7 @@ In each file, change the single `difficulty:` frontmatter line (the value is uni
 - [ ] **Step 4: Rebuild content + run the test**
 
 Run: `npm run build:content && npm test --workspace @neurovim/content`
+
 Expected: PASS (the new ramp test green; counts unchanged at 9 tests… now 10 with the new `it`).
 
 - [ ] **Step 5: Commit**
@@ -206,6 +208,7 @@ color: "#ff6600"
 - [ ] **Step 4: Rebuild + gate**
 
 Run: `npm run build:content && npm run typecheck && npm test`
+
 Expected: green (counts unchanged; ramp test still green).
 
 - [ ] **Step 5: Commit**
@@ -341,6 +344,7 @@ color: "#ff6600"
 - [ ] **Step 4: Rebuild + gate**
 
 Run: `npm run build:content && npm run typecheck && npm test`
+
 Expected: green.
 
 - [ ] **Step 5: Commit**
@@ -478,6 +482,7 @@ color: "#ff6600"
 - [ ] **Step 4: Rebuild + gate**
 
 Run: `npm run build:content && npm run typecheck && npm test`
+
 Expected: green.
 
 - [ ] **Step 5: Commit**
@@ -496,16 +501,19 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 - [ ] **Step 1: Run the full gate**
 
 Run: `npm run typecheck && npm test && npm run build:web`
+
 Expected: typecheck clean; all tests green (content gains the ramp test → 182 total); web build `✓ built`.
 
 - [ ] **Step 2: Confirm generated content is in sync**
 
 Run: `npm run build:content && git diff --exit-code -- packages/content/src/generated`
+
 Expected: no diff.
 
 - [ ] **Step 3: Confirm working tree clean**
 
 Run: `git status --short`
+
 Expected: empty.
 
 ---

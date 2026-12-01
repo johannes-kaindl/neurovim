@@ -1,11 +1,8 @@
 # Reference — Commands
 
-> **Diátaxis: Reference.** Every npm script in the monorepo, what it runs, what it needs
-> and what it writes. For step-by-step recipes see the [How-to guides](../how-to/);
-> for a first guided run, the [contributor tutorial](../tutorial.md).
+> **Diátaxis: Reference.** Every npm script in the monorepo, what it runs, what it needs and what it writes. For step-by-step recipes see the [How-to guides](../how-to/); for a first guided run, the [contributor tutorial](../tutorial.md).
 
-All root scripts run from the repository root. The repo uses **npm workspaces** — three
-of them: `packages/core`, `packages/content`, `packages/adapter-web`.
+All root scripts run from the repository root. The repo uses **npm workspaces** — three of them: `packages/core`, `packages/content`, `packages/adapter-web`.
 
 ## Root scripts (`package.json`)
 
@@ -58,10 +55,7 @@ Run with `npm run <script> --workspace <name>` or from inside the package direct
 | `@neurovim/adapter-web` | `desktop:dev` | `tauri dev` |
 | `@neurovim/adapter-web` | `desktop:build` | `tauri build` |
 
-Tauri's `beforeDevCommand` is `npm run dev` and its `beforeBuildCommand` is `npm run build`
-(both resolved inside `@neurovim/adapter-web`), so a Tauri build always rebuilds `dist/` —
-but **not** the content manifest. The root `desktop:dev` / `build:dmg` scripts add
-`build:content` for that reason.
+Tauri's `beforeDevCommand` is `npm run dev` and its `beforeBuildCommand` is `npm run build` (both resolved inside `@neurovim/adapter-web`), so a Tauri build always rebuilds `dist/` — but **not** the content manifest. The root `desktop:dev` / `build:dmg` scripts add `build:content` for that reason.
 
 ## Shell scripts (not wired to npm)
 

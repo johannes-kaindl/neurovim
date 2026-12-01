@@ -149,6 +149,7 @@ relay echo
 - [ ] **Step 5: Regenerate the manifest and verify the new entries are picked up**
 
 Run: `npm run build:content && grep -c "KATA-12\|KATA-13" packages/content/src/generated/content.ts`
+
 Expected: build succeeds; grep count ≥ 4 (KATA-12/13 transmission + solution entries present).
 
 ---
@@ -161,6 +162,7 @@ Expected: build succeeds; grep count ≥ 4 (KATA-12/13 transmission + solution e
 - [ ] **Step 1: Run the content tests to confirm the counts are now red**
 
 Run: `npm test --workspace @neurovim/content`
+
 Expected: FAIL — `ENTRIES.length` is 163 (was 159), `kata` 13, `solution` 52, `listMissions` 53; the old hard-coded expectations no longer match.
 
 - [ ] **Step 2: Update the four count assertions (+ their descriptive strings)**
@@ -176,6 +178,7 @@ Change `expect(listMissions().length).toBe(51);` → `.toBe(53);` and its `it(..
 - [ ] **Step 3: Run the content tests to verify green**
 
 Run: `npm test --workspace @neurovim/content`
+
 Expected: PASS (9 tests).
 
 - [ ] **Step 4: Commit content + manifest + tests**
@@ -255,6 +258,7 @@ In `packages/core/src/data/cheatsheet.ts`, inside the `navigation` category's `g
 - [ ] **Step 4: Typecheck**
 
 Run: `npm run typecheck`
+
 Expected: GREEN (all 4 workspaces).
 
 - [ ] **Step 5: Commit core wiring**
@@ -273,16 +277,19 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 - [ ] **Step 1: Run the full gate**
 
 Run: `npm run typecheck && npm test && npm run build:web`
+
 Expected: typecheck clean; all tests green (core 153, content 9, adapter-obsidian 6, adapter-web 7 = 175); web build `✓ built`.
 
 - [ ] **Step 2: Confirm generated content is in sync (CI content-gate parity)**
 
 Run: `npm run build:content && git diff --exit-code -- packages/content/src/generated`
+
 Expected: no diff (the manifest committed in Task 2 is current).
 
 - [ ] **Step 3: Confirm working tree clean**
 
 Run: `git status --short`
+
 Expected: empty.
 
 ---

@@ -1,8 +1,8 @@
 # Vim regex parity — findings (Phase 3 step 0)
 
 > Empirical test: does `@replit/codemirror-vim` cover the Vim regex flavor that ARC II teaches?
-> Harness: `experiments/vim-regex-harness/` — `npm install && npm run harness` → the browser opens, type the three `:%s` commands manually.
-> The **Prediction** column = static analysis (CM6-vim domain knowledge). The **Finding** column = filled in after a real run.
+>
+> Harness: `experiments/vim-regex-harness/` — `npm install && npm run harness` → the browser opens, type the three `:%s` commands manually. The **Prediction** column = static analysis (CM6-vim domain knowledge). The **Finding** column = filled in after a real run.
 
 ## Test cases (from the ARC II curriculum)
 
@@ -25,8 +25,7 @@
 1. **`pcre` off (`:set nopcre` / `Vim.setOption('pcre', false)` at editor setup) is mandatory for ARC II.** Default `pcre` interprets Vim magic (`\v`, `\(`, `\1`) as a JS regex → R-08 breaks. With `nopcre`, R-08 (very-magic) **and** R-10 (groups + backrefs) are class a/b — correct out-of-the-box.
 2. **The only real gap: `\{-}` lazy (R-07).** Not translated even under `nopcre`. Options:
    - **(a) Translate extension** in the web `VimModeSource`: pre-process the search pattern before handing it over, `\{-}` → lazy equivalent. Thin, isolated to adapter-web.
-   - **(b) Curriculum adjustment:** R-07 teaches `\{-}` with an explicit note or an alternative exercise. Cheaper, but didactically poorer (lazy is a core Vim concept).
-   → Recommendation: (a) as a TODO at ARC II web enablement; no code change until then.
+   - **(b) Curriculum adjustment:** R-07 teaches `\{-}` with an explicit note or an alternative exercise. Cheaper, but didactically poorer (lazy is a core Vim concept). → Recommendation: (a) as a TODO at ARC II web enablement; no code change until then.
 3. **⚠️ `nopcre` also changes `/search` interpretation** (not just `:%s`). ARC I M-07 (`Search and Replace — f / ?`) uses search patterns → **regression-test against the ARC I search missions before making `nopcre` the default**, otherwise there's a regression risk. That's why `nopcre` was NOT blindly wired into the editor in this spike.
 
 **No class-c showstopper** — all three patterns are reachable via config + a thin extension. ARC II on the web stays feasible.

@@ -1,19 +1,12 @@
 # Arc-2 Rebalance — Design Spec
 
 > **Date:** 2026-06-04 · **Status:** approved (brainstorm), pending implementation plan
-> **Goal:** fix Arc 2's two real problems — a flat difficulty plateau and a 100%-regex
-> monoculture — without gutting its coherent regex curriculum. Smooth the difficulty
-> curve (metadata) and inject three variety missions that teach skills currently taught
-> nowhere (visual-block, macros, registers).
+>
+> **Goal:** fix Arc 2's two real problems — a flat difficulty plateau and a 100%-regex monoculture — without gutting its coherent regex curriculum. Smooth the difficulty curve (metadata) and inject three variety missions that teach skills currently taught nowhere (visual-block, macros, registers).
 
 ## Context (from recon)
 
-Arc 2 = 24 missions (R-01..R-24) across 6 regex-themed chapters (05 Literal Frequencies →
-10 Mirror Rewrite), 4 each. All `category: regex`; difficulty clusters at 2–3 (2×d1, 9×d2,
-12×d3, 1×d4) — a plateau, not a ramp. It is a *good* regex curriculum (literals →
-wildcards → classes → anchors → captures → backrefs); the fix is to vary it, not rewrite
-it. The cheatsheet **already** has `marks-macros`, `registers`, and `visual-block`
-categories — no cheatsheet changes are needed.
+Arc 2 = 24 missions (R-01..R-24) across 6 regex-themed chapters (05 Literal Frequencies → 10 Mirror Rewrite), 4 each. All `category: regex`; difficulty clusters at 2–3 (2×d1, 9×d2, 12×d3, 1×d4) — a plateau, not a ramp. It is a *good* regex curriculum (literals → wildcards → classes → anchors → captures → backrefs); the fix is to vary it, not rewrite it. The cheatsheet **already** has `marks-macros`, `registers`, and `visual-block` categories — no cheatsheet changes are needed.
 
 ## Decisions (locked during brainstorm)
 
@@ -26,8 +19,7 @@ categories — no cheatsheet changes are needed.
 
 ## 1. Difficulty curve (metadata re-tune)
 
-Re-set the `difficulty:` frontmatter of all 24 R-* to a **monotonic non-decreasing** ramp
-(par follows automatically via `defaultParKeystrokes`):
+Re-set the `difficulty:` frontmatter of all 24 R-* to a **monotonic non-decreasing** ramp (par follows automatically via `defaultParKeystrokes`):
 
 | Chapter | Missions | difficulty |
 |---|---|---|
@@ -42,9 +34,7 @@ Re-set the `difficulty:` frontmatter of all 24 R-* to a **monotonic non-decreasi
 
 ## 2. Three variety missions (re-theme in place — ids/unlock wiring unchanged)
 
-Each replaces a redundant d2/d3 regex mission with a skill drill, framed in the briefing as
-a CIPHER curveball ("the pattern won't crack this — record a macro"). The one gameplay verb
-stays "fix text, diff against solution"; the par target rewards the intended technique.
+Each replaces a redundant d2/d3 regex mission with a skill drill, framed in the briefing as a CIPHER curveball ("the pattern won't crack this — record a macro"). The one gameplay verb stays "fix text, diff against solution"; the par target rewards the intended technique.
 
 | Slot | New skill | category (cheatsheet float) | difficulty | New title (example) |
 |---|---|---|---|---|
@@ -52,20 +42,13 @@ stays "fix text, diff against solution"; the par target rewards the intended tec
 | R-10 (ch07) | Macro record/replay (`qa…q`, `@a`) | `marks-macros` | 3 | Echo Chamber |
 | R-14 (ch08) | Named registers (`"ay` / `"ap`) | `registers` | 3 | Dead Drop |
 
-Per slot, rewrite **three files** — transmission (start text designed so the skill is the
-efficient solve), solution (target), briefing (re-framed) — set `category` + `difficulty`
-+ a hand-tuned `par_keystrokes`, **rename** the files to the new theme, and update the
-references: `chapters.ts` (path / briefing_path / solution_path for that R-*) and the
-briefing's `links_to` frontmatter. Mission `id` (R-06/R-10/R-14) stays, so `UNLOCK_MAP`,
-the Story-Mode gating, and chapter membership are untouched. Each chapter keeps 3 regex + 1
-variety twist.
+Per slot, rewrite **three files** — transmission (start text designed so the skill is the efficient solve), solution (target), briefing (re-framed) — set `category` + `difficulty`
++ a hand-tuned `par_keystrokes`, **rename** the files to the new theme, and update the references: `chapters.ts` (path / briefing_path / solution_path for that R-*) and the briefing's `links_to` frontmatter. Mission `id` (R-06/R-10/R-14) stays, so `UNLOCK_MAP`, the Story-Mode gating, and chapter membership are untouched. Each chapter keeps 3 regex + 1 variety twist.
 
 ## 3. Tests
 
-- Counts are unchanged (same number of transmissions/solutions/briefings — only renamed +
-  re-categorized), so the existing `content.test.ts` counts stay green.
-- Add one assertion to `content.test.ts`: Arc 2 (`listMissions('II')` sorted by id) has a
-  **non-decreasing** `difficulty` sequence — a regression guard for the smoothed curve.
+- Counts are unchanged (same number of transmissions/solutions/briefings — only renamed + re-categorized), so the existing `content.test.ts` counts stay green.
+- Add one assertion to `content.test.ts`: Arc 2 (`listMissions('II')` sorted by id) has a **non-decreasing** `difficulty` sequence — a regression guard for the smoothed curve.
 - Gate green: `npm run typecheck && npm test && npm run build:web` (181 → 182).
 
 ## Out of scope (YAGNI)

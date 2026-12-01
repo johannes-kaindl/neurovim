@@ -1,11 +1,8 @@
 # NeuroVim — Contributor Docs
 
-> For **contributors and maintainers**. Players start in the
-> [Player Manual](../manual/README.md). AI agents start in [`AGENTS.md`](../../AGENTS.md),
-> which holds the binding rules and links back here for the reasoning.
+> For **contributors and maintainers**. Players start in the [Player Manual](../manual/README.md). AI agents start in [`AGENTS.md`](../../AGENTS.md), which holds the binding rules and links back here for the reasoning.
 
-Organised by [Diátaxis](https://diataxis.fr/) — four kinds of documentation, each for
-a different need:
+Organised by [Diátaxis](https://diataxis.fr/) — four kinds of documentation, each for a different need:
 
 | If you want to… | Go to | Kind |
 |---|---|---|

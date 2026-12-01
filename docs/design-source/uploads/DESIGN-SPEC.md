@@ -31,12 +31,7 @@ Six representative captures (1280×860 @2×, fresh save-state) live in `docs/scr
 
 Embedded for convenience:
 
-![Welcome](screenshots/01-welcome.png)
-![NEXUS Picker](screenshots/02-nexus-picker.png)
-![Briefing](screenshots/03-briefing.png)
-![Editor](screenshots/04-editor.png)
-![Result Modal](screenshots/05-result-modal.png)
-![Sandbox](screenshots/06-sandbox.png)
+![Welcome](screenshots/01-welcome.png) ![NEXUS Picker](screenshots/02-nexus-picker.png) ![Briefing](screenshots/03-briefing.png) ![Editor](screenshots/04-editor.png) ![Result Modal](screenshots/05-result-modal.png) ![Sandbox](screenshots/06-sandbox.png)
 
 ---
 

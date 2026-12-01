@@ -1,19 +1,13 @@
 # Reference — Design tokens
 
-> **Diátaxis: Reference.** The `--nv-*` custom properties declared on `:root` in
-> `packages/adapter-web/src/styles.css`. For the design rationale and brief, start from the
-> [contributor docs index](../README.md); design deliveries live under `docs/design-source/`.
+> **Diátaxis: Reference.** The `--nv-*` custom properties declared on `:root` in `packages/adapter-web/src/styles.css`. For the design rationale and brief, start from the [contributor docs index](../README.md); design deliveries live under `docs/design-source/`.
 
 ## Rules
 
-- All web styles live in `packages/adapter-web/src/styles.css` (plus the CodeMirror theme in
-  `src/ui/cm6-theme.ts`).
+- All web styles live in `packages/adapter-web/src/styles.css` (plus the CodeMirror theme in `src/ui/cm6-theme.ts`).
 - A new colour is added as a `:root` variable — never as an inline hex value in a rule.
-- Monospace is self-hosted: JetBrains Mono (body) and VT323 (display/wordmark) under
-  `src/fonts/` (see `src/fonts/README.md`).
-- **Bundle budget:** the web build is code-split; CodeMirror and `marked` load lazily. New
-  dependencies must justify their weight. Take current sizes from the output of
-  `npm run build:web`, not from any document.
+- Monospace is self-hosted: JetBrains Mono (body) and VT323 (display/wordmark) under `src/fonts/` (see `src/fonts/README.md`).
+- **Bundle budget:** the web build is code-split; CodeMirror and `marked` load lazily. New dependencies must justify their weight. Take current sizes from the output of `npm run build:web`, not from any document.
 
 ## Surface
 

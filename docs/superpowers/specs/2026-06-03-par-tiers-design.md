@@ -1,10 +1,8 @@
 # Par-Tiers — Design Spec
 
 > **Date:** 2026-06-03 · **Status:** approved (brainstorm), pending implementation plan
-> **Goal:** turn one-and-done missions into mastery challenges by scoring each run
-> against a keystroke "par" and awarding a gold/silver/bronze tier — using the metrics
-> NeuroVim already tracks. Highest replayability-per-effort lever from the 2026-06-03
-> next-steps audit.
+>
+> **Goal:** turn one-and-done missions into mastery challenges by scoring each run against a keystroke "par" and awarding a gold/silver/bronze tier — using the metrics NeuroVim already tracks. Highest replayability-per-effort lever from the 2026-06-03 next-steps audit.
 
 ## Decisions (locked during brainstorm)
 
@@ -62,57 +60,30 @@ export function keystrokesToNextTier(
 ): { nextTier: Exclude<Tier, null>; delta: number } | null;
 ```
 
-`keystrokesToNextTier` semantics: returns the threshold immediately better than the
-current tier and `delta = keystrokes - threshold` (the count to shave off). If current
-tier is gold → `null`. If currently below bronze (no tier) → target `bronze`.
+`keystrokesToNextTier` semantics: returns the threshold immediately better than the current tier and `delta = keystrokes - threshold` (the count to shave off). If current tier is gold → `null`. If currently below bronze (no tier) → target `bronze`.
 
 ### Content schema
 
-- `MissionFrontmatter` (`packages/core/src/types.ts`): add `par_keystrokes?: number` and
-  `difficulty?: number`. `difficulty` already exists in the `.md` frontmatter but is
-  currently dropped before reaching the app.
-- `MissionSummary` (`toSummary` in `packages/content/src/index.ts`): add
-  `par_keystrokes: number | null` and `difficulty: number | null`, read from
-  `fm.par_keystrokes` / `fm.difficulty`. These flow through `getMission` and
-  `listMissions` automatically (both go through `toSummary`).
-- **No content rebuild expected:** values live in the raw frontmatter already captured
-  in `generated/content.ts`. **Plan must verify** `build.mjs` does not strip `difficulty`
-  from the stored frontmatter; if it does, include `difficulty` in the manifest.
+- `MissionFrontmatter` (`packages/core/src/types.ts`): add `par_keystrokes?: number` and `difficulty?: number`. `difficulty` already exists in the `.md` frontmatter but is currently dropped before reaching the app.
+- `MissionSummary` (`toSummary` in `packages/content/src/index.ts`): add `par_keystrokes: number | null` and `difficulty: number | null`, read from `fm.par_keystrokes` / `fm.difficulty`. These flow through `getMission` and `listMissions` automatically (both go through `toSummary`).
+- **No content rebuild expected:** values live in the raw frontmatter already captured in `generated/content.ts`. **Plan must verify** `build.mjs` does not strip `difficulty` from the stored frontmatter; if it does, include `difficulty` in the manifest.
 - No `.md` edits in this feature — `par_keystrokes` overrides are authored later.
 
 ### Web data flow & surfacing (adapter-web only)
 
-- `submit()` (`packages/adapter-web/src/ui/App.tsx`): compute
-  `par = resolvePar({ parOverride: mission.par_keystrokes, difficulty: mission.difficulty })`,
-  the run tier `tierFor(metrics.keystrokes, par)`, and `keystrokesToNextTier(...)`.
-  Extend `MissionResultData` with `tier?: Tier`, `parKeystrokes?: number`,
-  `toNextTier?: { nextTier, delta } | null`.
-- **Result modal** (`MissionResult.tsx`): render a tier badge (gold/silver/bronze pill).
-  When not gold, render the nudge ("N keystrokes from gold ⭐").
-- **NEXUS list** (`App.tsx` mission rows): best tier per completed mission, computed from
-  `data.missions[id]?.best_keystrokes` vs `resolvePar(missionSummary)` — **no new
-  persisted state**. Small chip per completed row.
-- All styling via `--nv-*` tokens in `styles.css` (no inline hex). Tier colors reuse the
-  palette (gold/amber, silver/grey-green, bronze) as additive `:root` tokens.
+- `submit()` (`packages/adapter-web/src/ui/App.tsx`): compute `par = resolvePar({ parOverride: mission.par_keystrokes, difficulty: mission.difficulty })`, the run tier `tierFor(metrics.keystrokes, par)`, and `keystrokesToNextTier(...)`. Extend `MissionResultData` with `tier?: Tier`, `parKeystrokes?: number`, `toNextTier?: { nextTier, delta } | null`.
+- **Result modal** (`MissionResult.tsx`): render a tier badge (gold/silver/bronze pill). When not gold, render the nudge ("N keystrokes from gold ⭐").
+- **NEXUS list** (`App.tsx` mission rows): best tier per completed mission, computed from `data.missions[id]?.best_keystrokes` vs `resolvePar(missionSummary)` — **no new persisted state**. Small chip per completed row.
+- All styling via `--nv-*` tokens in `styles.css` (no inline hex). Tier colors reuse the palette (gold/amber, silver/grey-green, bronze) as additive `:root` tokens.
 
 ## Testing
 
-- Core `ParTier.test.ts`: `defaultParKeystrokes` monotonic in difficulty + fallback for
-  0/undefined; `resolvePar` prefers a positive override; `tierFor` exact boundaries
-  (`= par` → gold, `= par*1.5` → silver, `= par*2.5` → bronze, just above → null, and
-  `keystrokes <= 0` → null); `keystrokesToNextTier` (gold → null, silver→gold delta,
-  no-tier → bronze target). ~8 tests.
-- Gate stays green (160 → ~168). No adapter-web UI test (consistent with the existing
-  UI-test boundary); core covers the logic.
+- Core `ParTier.test.ts`: `defaultParKeystrokes` monotonic in difficulty + fallback for 0/undefined; `resolvePar` prefers a positive override; `tierFor` exact boundaries (`= par` → gold, `= par*1.5` → silver, `= par*2.5` → bronze, just above → null, and `keystrokes <= 0` → null); `keystrokesToNextTier` (gold → null, silver→gold delta, no-tier → bronze target). ~8 tests.
+- Gate stays green (160 → ~168). No adapter-web UI test (consistent with the existing UI-test boundary); core covers the logic.
 
 ## Adapter scope & the keystroke-parity note
 
-The tier **logic** lives in core and is adapter-agnostic. The **UI** ships web-first per
-the documented Obsidian posture (`AGENTS.md`: logic-parity, not visual-parity). This
-deliberately keeps the Obsidian↔CM6 keystroke-counting difference (Obsidian counts via a
-`document` keydown listener; web counts via the CM6 metrics tracker) out of scope for now:
-par values are tuned against the **web** counter (the primary public target). When/if
-Obsidian adopts the tier UI, counting alignment is revisited then — a few-line follow-on.
+The tier **logic** lives in core and is adapter-agnostic. The **UI** ships web-first per the documented Obsidian posture (`AGENTS.md`: logic-parity, not visual-parity). This deliberately keeps the Obsidian↔CM6 keystroke-counting difference (Obsidian counts via a `document` keydown listener; web counts via the CM6 metrics tracker) out of scope for now: par values are tuned against the **web** counter (the primary public target). When/if Obsidian adopts the tier UI, counting alignment is revisited then — a few-line follow-on.
 
 ## Out of scope (YAGNI)
 
