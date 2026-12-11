@@ -1,6 +1,6 @@
 {
   "name": "@neurovim/adapter-web",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Standalone web-app target (Vite SPA): implements the @neurovim/core ports for the browser.",
   "license": "AGPL-3.0-or-later",
   "type": "module",

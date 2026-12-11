@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.2.9] — 2026-12-10
+
 ### Changed
 - **License identifier is now `AGPL-3.0-or-later`** (was `AGPL-3.0-only`) in `package.json` (root and workspaces), `Cargo.toml`, `LICENSING.md`, `CLA.md`, `CONTRIBUTING.md` and `ANGEBOT.md`, so that every repo of the maintainer carries the same identifier. The `LICENSE` text is unchanged (the unmodified AGPL v3).
 
