@@ -10,7 +10,7 @@
       "name": "neurovim-obsidian",
       "kind": "source",
       "what": "Obsidian plugin (community store)",
-      "path": "../../obsidian-plugins/neurovim-obsidian",
+      "path": "../../obsidian-plugins/repos/neurovim-obsidian",
       "vendorJson": "src/vendor/neurovim/VENDOR.json",
       "dirs": [
         [

@@ -16,7 +16,7 @@
 
 A platform-neutral **core** + **adapters**, decoupled through **five port interfaces**. The core **never** depends on `obsidian` or the browser DOM — platform specifics come exclusively through the ports the adapters implement.
 
-One adapter lives here (`adapter-web`, which also drives the Tauri desktop build). The Obsidian target is a **separate repo** — `obsidian-plugins/neurovim-obsidian`, in the community store — which consumes this core by vendoring it. See § Upstream contract.
+One adapter lives here (`adapter-web`, which also drives the Tauri desktop build). The Obsidian target is a **separate repo** — `obsidian-plugins/repos/neurovim-obsidian`, in the community store — which consumes this core by vendoring it. See § Upstream contract.
 
 ```
 @neurovim/content ──┐
@@ -96,7 +96,7 @@ This repo is the upstream for every NeuroVim target. The **vendor surface** is `
 - CORE-GIT-01 — keine Abweichung mehr: das primäre Remote heißt `origin` und zeigt auf `git.jkaindl.de` (Stand 2026-07-30, Codeberg-Ausstieg). Der frühere Remote-Name `codeberg` ist Geschichte.
 - CORE-GIT-03 — Tags behalten den `v`-Prefix (`v0.1.0`…): `.github/workflows/desktop.yml` triggert auf `v*`, und die bestehende Tag-Reihe ist mit Prefix publiziert. Wechsel nur zusammen mit CI-Trigger-Migration.
 - CORE-AGENT-04 — Keine Specs/Pläne unter `docs/superpowers/{specs,plans}/` mehr: das neuere CORE-META-14 verlagert SDD-Artefakte ins Coding-Cockpit des Maintainers, und dem folgt dieses Repo. Der Altbestand im Repo ist eingefroren. Die beiden Regeln widersprechen einander in der Leitkonvention selbst — hier gewinnt die jüngere.
-- PROF-OBS-01/02 — Kein `manifest.json` und kein `npm run deploy` in diesem Repo: das Obsidian-Plugin ist ein eigenes Repo (`obsidian-plugins/neurovim-obsidian`), das diesen Kern vendoriert und dort seinen eigenen Release-Weg in den Community-Store hat. Dieses Repo baut kein Plugin-Bundle und schreibt nie ins Vault.
+- PROF-OBS-01/02 — Kein `manifest.json` und kein `npm run deploy` in diesem Repo: das Obsidian-Plugin ist ein eigenes Repo (`obsidian-plugins/repos/neurovim-obsidian`), das diesen Kern vendoriert und dort seinen eigenen Release-Weg in den Community-Store hat. Dieses Repo baut kein Plugin-Bundle und schreibt nie ins Vault.
 - PROF-NAT-01 — Kein `build-native-app.sh`/`package-native-app.sh`: Tauri v2 ersetzt die Skript-Kette. Build + Signing lokal via `npm run build:dmg`, Notarization + Multi-OS-Installer via `.github/workflows/desktop.yml`; Doku in `docs/dev/how-to/build-desktop-app.md` und `docs/dev/reference/desktop-ci.md`.
 - PROF-NAT-02 — Der version-bump synct `tauri.conf.json` statt `Info.plist` (CFBundleShortVersionString): Tauri generiert die Info.plist beim Build aus `tauri.conf.json` — sie existiert nicht als committete Datei.
 - PROF-NAT-03 — Gatekeeper-/Signing-Doku liegt in `docs/dev/how-to/build-desktop-app.md` (statt `docs/MACOS-APP.md`) — deckt Signing, Notarization und „Trotzdem öffnen" ab; die CI-Secrets stehen in `docs/dev/reference/desktop-ci.md` (Diátaxis-Aufteilung, 2026-09-13).
