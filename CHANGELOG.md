@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+- The KATA generator reads model answers with code-kit's `llm-json`: a draft object inside a `<think>` block no longer replaces the real answer.
+
 ## [0.2.9] — 2026-12-10
 
 ### Changed

@@ -6,6 +6,7 @@ paths:
   - "scripts/lib/consumers.mjs"
   - "scripts/lib/consumers.test.mjs"
   - "packages/adapter-web/src/vendor/**"
+  - "packages/core/src/vendor/**"
   - "packages/core/src/index.ts"
   - "packages/core/src/ports/**"
   - "docs/dev/how-to/vendor-the-core.md"
@@ -32,6 +33,8 @@ Passing the test is necessary, not sufficient — `RunTimer` passes and stays be
 
 
 ## Vendored code-kit
+
+`packages/core/src/vendor/code-kit/` holds verbatim copies of `pure/llm-json.ts`, `pure/think-splitter.ts` and `pure/error-message.ts` (pinned in its own `VENDOR.json`); they travel with the core to every `source` consumer, and the same two rules apply.
 
 The contract above also runs in the other direction: `adapter-web` is a **consumer of `code-kit`**, the domain-free workspace kit. `packages/adapter-web/src/vendor/code-kit/` holds verbatim copies of `web/llm-stream.ts`, `pure/sse.ts` and `pure/error_body.ts`, pinned in `VENDOR.json`. Two rules, both the mirror image of the ones above:
 

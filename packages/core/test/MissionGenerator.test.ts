@@ -252,3 +252,20 @@ describe('renderKataMarkdown', () => {
     expect(renderKataMarkdown(res.kata)).toContain('title: "Grid: Down"');
   });
 });
+
+describe('MissionGenerator — fenced and thinking answers', () => {
+  const fenced = `Here is the drill.\n\n\`\`\`json\n${JSON.stringify(ANSWER, null, 2)}\n\`\`\`\n`;
+
+  it('reads an answer wrapped in a json code fence', async () => {
+    const res = await generate(answering(fenced));
+    if (!res.ok) throw new Error(`expected ok, got ${res.reason}: ${res.detail}`);
+    expect(res.kata.solution).toBe(TARGET);
+  });
+
+  it('ignores a longer draft object inside a think block', async () => {
+    const draft = JSON.stringify({ ...ANSWER, title: 'Draft', targetText: `${TARGET}\n${TARGET}`, note: 'x'.repeat(500) });
+    const res = await generate(answering(`<think>Maybe ${draft}</think>\n${fenced}`));
+    if (!res.ok) throw new Error(`expected ok, got ${res.reason}: ${res.detail}`);
+    expect(res.kata.frontmatter.title).toBe('Ghost Grid');
+  });
+});
