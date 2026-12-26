@@ -4,10 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
-### Fixed
-- **Escape no longer leaves full screen in the macOS app.** Pressing it in normal mode went on to the window, which closed full screen in the middle of a mission.
+## [0.2.10] — 2026-12-26
 
 ### Fixed
+- **Escape no longer leaves full screen in the macOS app.** Pressing it in normal mode went on to the window, which closed full screen in the middle of a mission.
 - The KATA generator reads model answers with code-kit's `llm-json`: a draft object inside a `<think>` block no longer replaces the real answer.
 
 ## [0.2.9] — 2026-12-10
@@ -181,7 +181,9 @@ First public release of the standalone monorepo.
 - Native desktop app via Tauri v2 (macOS DMG ~3 MB) + multi-OS build CI.
 - Brand kit: Chrome Raven app icon, favicons, OpenGraph card.
 
-[Unreleased]: https://git.jkaindl.de/jkaindl/NeuroVIM/compare/v0.2.8...HEAD
+[Unreleased]: https://git.jkaindl.de/jkaindl/NeuroVIM/compare/v0.2.10...HEAD
+[0.2.10]: https://git.jkaindl.de/jkaindl/NeuroVIM/compare/v0.2.9...v0.2.10
+[0.2.9]: https://git.jkaindl.de/jkaindl/NeuroVIM/compare/v0.2.8...v0.2.9
 [0.2.8]: https://git.jkaindl.de/jkaindl/NeuroVIM/compare/v0.2.7...v0.2.8
 [0.2.7]: https://git.jkaindl.de/jkaindl/NeuroVIM/compare/v0.2.6...v0.2.7
 [0.2.6]: https://git.jkaindl.de/jkaindl/NeuroVIM/compare/v0.2.5...v0.2.6
