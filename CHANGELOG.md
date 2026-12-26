@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format is based on 
 ## [Unreleased]
 
 ### Fixed
+- **Escape no longer leaves full screen in the macOS app.** Pressing it in normal mode went on to the window, which closed full screen in the middle of a mission.
+
+### Fixed
 - The KATA generator reads model answers with code-kit's `llm-json`: a draft object inside a `<think>` block no longer replaces the real answer.
 
 ## [0.2.9] — 2026-12-10
